@@ -158,6 +158,7 @@ def get_rolling_average_inputs(account_data, lookback_months=3):
         if np.any(zero_opening_mask):
             monthly_rates[zero_opening_mask] = pnl[zero_opening_mask] / closing_bal[zero_opening_mask]
 
+        monthly_rates = np.sort(monthly_rates)
         avg_monthly_rate = np.median(monthly_rates)
         avg_rate = avg_monthly_rate * 12.0
         avg_pnl_currency = df_lookback['monthly_pnl_bc'].median()
