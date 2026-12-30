@@ -80,6 +80,18 @@
           "amount": 2500.00,
           "value": 572.20,
           "balance":42.24
+        },
+        {
+          "dateKey": "2026-11-01",
+          "amount": 2500.00,
+          "value": 572.20,
+          "balance":226.81
+        },
+        {
+          "dateKey": "2026-12-01",
+          "amount": 2500.00,
+          "value": 572.2,
+          "balance": 428.34
         }
       ]
     }
