@@ -63,7 +63,10 @@ def get_rolling_average_inputs(account_data, lookback_months=3, annual_rate_cap=
         valid = opening > 0
         if np.any(valid):
             monthly_rates = pnl[valid] / opening[valid]
-            annual_rate = float(np.mean(monthly_rates)) * 12.0
+            valid_rates = monthly_rates[monthly_rates > -0.99]
+            if valid_rates.size > 0:
+                monthly_geom = float(np.exp(np.mean(np.log1p(valid_rates))) - 1.0)
+                annual_rate = (1.0 + monthly_geom) ** 12.0 - 1.0
         else:
             annual_rate = 0.0
 
