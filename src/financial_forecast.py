@@ -55,7 +55,7 @@ def get_rolling_average_inputs(account_data, lookback_months=3, annual_rate_cap=
         window = df.tail(lookback_months)
         window_label = f"{len(window)}m"
 
-    avg_contribution = float(window["contribution"].median())
+    avg_contribution = float(window["contribution"].iloc[-1])
 
     if acct_type == "SAVING":
         opening = window["openingBalance"].to_numpy(dtype=float)
@@ -63,7 +63,7 @@ def get_rolling_average_inputs(account_data, lookback_months=3, annual_rate_cap=
         valid = opening > 0
         if np.any(valid):
             monthly_rates = pnl[valid] / opening[valid]
-            annual_rate = float(np.median(monthly_rates)) * 12.0
+            annual_rate = float(np.mean(monthly_rates)) * 12.0
         else:
             annual_rate = 0.0
 
